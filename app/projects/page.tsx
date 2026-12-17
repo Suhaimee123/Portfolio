@@ -5,6 +5,11 @@ import ProjectCard from '@/app/components/ProjectCard';
 import { projects } from '@/app/data/projects';
 
 export default function ProjectsIndexPage() {
+  const featuredProjects = projects.filter((project) => project.category === 'featured');
+  const clientRequirementProjects = projects.filter(
+    (project) => project.category === 'client-requirement'
+  );
+
   return (
     <AppShell autoStartSwarm={false} defaultSection="PROJECTS">
       {/* Background ambient lighting matching homepage */}
@@ -45,7 +50,7 @@ export default function ProjectsIndexPage() {
 
         <MotionSection delay={90}>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
-            {projects.map((project) => (
+            {featuredProjects.map((project) => (
               <ProjectCard
                 key={project.slug}
                 title={project.title}
@@ -59,6 +64,39 @@ export default function ProjectsIndexPage() {
             ))}
           </div>
         </MotionSection>
+
+        {clientRequirementProjects.length > 0 ? (
+          <MotionSection delay={140}>
+            <section className="mt-24 pt-16 border-t border-white/5 relative z-10">
+              <div className="mb-14 text-center">
+                <span className="text-purple-400 font-mono text-sm tracking-wider uppercase mb-3 block font-bold">
+                  CLIENT REQUIREMENTS // PRODUCTION SYSTEMS
+                </span>
+                <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-4">
+                  ผลงานพัฒนาตาม Requirement จากลูกค้า
+                </h2>
+                <p className="text-zinc-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+                  ระบบงานที่เก็บความต้องการ (Requirement) ออกแบบโครงสร้าง และพัฒนาขึ้นให้ลูกค้าและองค์กรนำไปใช้งานจริง
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {clientRequirementProjects.map((project) => (
+                  <ProjectCard
+                    key={project.slug}
+                    title={project.title}
+                    description={project.description}
+                    tags={project.tags}
+                    gradient={project.gradient}
+                    liveUrl={project.liveUrl}
+                    coverImage={project.coverImage}
+                    detailUrl={`/projects/${project.slug}`}
+                  />
+                ))}
+              </div>
+            </section>
+          </MotionSection>
+        ) : null}
       </main>
     </AppShell>
   );

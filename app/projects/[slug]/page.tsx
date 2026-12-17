@@ -61,10 +61,17 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             <div className="absolute top-0 right-0 w-72 h-72 bg-[#00a2ff]/10 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a2ff]/10 border border-[#00a2ff]/30 text-[#00a2ff] text-xs font-mono font-bold tracking-widest uppercase mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00a2ff]" />
-                PROJECT CASE STUDY
-              </div>
+              {project.category === 'client-requirement' ? (
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 text-purple-300 text-xs font-mono font-bold tracking-widest uppercase mb-5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                  CLIENT REQUIREMENT // PRODUCTION
+                </div>
+              ) : (
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a2ff]/10 border border-[#00a2ff]/30 text-[#00a2ff] text-xs font-mono font-bold tracking-widest uppercase mb-5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00a2ff]" />
+                  PROJECT CASE STUDY
+                </div>
+              )}
 
               <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-5 text-white leading-tight">
                 {project.title}

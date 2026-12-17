@@ -8,6 +8,11 @@ import MotionSection from './components/MotionSection';
 import AppShell from './components/AppShell';
 
 export default function Home() {
+  const featuredProjects = projects.filter((project) => project.category === 'featured');
+  const clientRequirementProjects = projects.filter(
+    (project) => project.category === 'client-requirement'
+  );
+
   return (
     <AppShell>
       {/* Background ambient lighting */}
@@ -49,9 +54,9 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
-              {projects.map((project, idx) => (
+              {featuredProjects.map((project) => (
                 <ProjectCard
-                  key={idx}
+                  key={project.slug}
                   title={project.title}
                   description={project.description}
                   tags={project.tags}
@@ -62,6 +67,37 @@ export default function Home() {
                 />
               ))}
             </div>
+
+            {clientRequirementProjects.length > 0 ? (
+              <div className="mt-24 pt-16 border-t border-white/5 relative z-10">
+                <div className="mb-14 text-center">
+                  <span className="text-purple-400 font-mono text-sm tracking-wider uppercase mb-3 block font-bold">
+                    CLIENT REQUIREMENTS // PRODUCTION SYSTEMS
+                  </span>
+                  <h3 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-4">
+                    ผลงานพัฒนาตาม Requirement จากลูกค้า
+                  </h3>
+                  <p className="text-zinc-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+                    ระบบงานที่เก็บความต้องการ (Requirement) ออกแบบโครงสร้าง และพัฒนาขึ้นให้ลูกค้าและองค์กรนำไปใช้งานจริง
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {clientRequirementProjects.map((project) => (
+                    <ProjectCard
+                      key={project.slug}
+                      title={project.title}
+                      description={project.description}
+                      tags={project.tags}
+                      gradient={project.gradient}
+                      liveUrl={project.liveUrl}
+                      coverImage={project.coverImage}
+                      detailUrl={`/projects/${project.slug}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[500px] bg-[#00a2ff]/5 rounded-[100%] blur-[120px] pointer-events-none -z-10" />
           </section>
