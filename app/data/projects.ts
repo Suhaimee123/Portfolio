@@ -125,7 +125,7 @@ export const projects: ProjectItem[] = [
       'แสดงผลข้อมูลเชิงพื้นที่ผ่านมุมมองแผนที่ เพื่อให้เห็นจุดเสี่ยงและภาพรวมสถานการณ์ในแต่ละพื้นที่ได้ง่ายขึ้น',
       'ออกแบบหน้าใช้งานให้เข้าถึงได้สะดวกทั้งบนมือถือและเดสก์ท็อป เพื่อรองรับการใช้งานในสถานการณ์เร่งด่วน'
     ],
-    liveUrl: 'https://floodreport.in.th/',
+    liveUrl: 'https://floodreport-3b977.web.app/',
     coverImage: '/floodreport/flood-1.png',
     images: [
       '/floodreport/flood-1.png',
